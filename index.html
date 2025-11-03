@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GEPRO - Página Principal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+
+<style>
+    
+    /* styles.css */
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #001f3f; /* azul oscuro */
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 900px;
+  margin: 20px auto;
+  background: white;
+  color: black;
+  border: 3px solid orange;
+  border-radius: 10px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+h1, h2, h3 {
+  color: #007bff;
+}
+
+footer {
+  background-color: #001f3f;
+  text-align: center;
+  padding: 10px;
+  font-size: 0.9em;
+  color: white;
+  margin-top: auto;
+  border-top: 1px solid #004080;
+}
+
+/* Splash screen styles */
+#splash {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: #001f3f;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  color: white;
+  font-weight: bold;
+  font-family: 'Segoe UI Black', sans-serif;
+}
+
+#splash .logo-text {
+  font-size: 64px;
+  text-shadow: 0 0 15px #00aaff;
+  margin: 0;
+}
+
+#splash .version {
+  font-size: 12px;
+  margin-top: -10px;
+  color: #cceeff;
+}
+
+/* Forms */
+form label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+input[type=text], input[type=number], select {
+  width: 100%;
+  padding: 8px 6px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-size: 1em;
+}
+
+input[readonly] {
+  background: #eee;
+}
+
+button {
+  margin-top: 15px;
+  background-color: #0056b3;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  font-size: 1em;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #003d7a;
+}
+
+/* Confirmation message */
+.confirmation {
+  background-color: #d4edda;
+  border: 2px solid #28a745;
+  color: #155724;
+  font-size: 1.2em;
+  font-weight: bold;
+  text-align: center;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 10px;
+  display: none;
+}
+
+/* Scroll horizontal container */
+.scroll-container {
+  overflow-x: auto;
+  margin-top: 20px;
+  border: 1px solid #ccc;
+  white-space: nowrap;
+  background-color: #f5f5f5;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* Table styles */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 700px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+th {
+  background-color: #007bff;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+tr:nth-child(even) {
+  background-color: #f2f2f2;
+  color: black;
+}
+
+/* Buttons container */
+.btn-container > button {
+  margin: 5px 10px 5px 0;
+}
+
+/* Login container */
+#login-container {
+  max-width: 400px;
+  margin: 80px auto 20px;
+  background: white;
+  border: 3px solid orange;
+  border-radius: 10px;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+#login-container label {
+  color: black;
+}
+
+#login-container input {
+  font-size: 1em;
+  padding: 7px;
+  margin-top: 6px;
+}
+
+#login-container button {
+  width: 100%;
+}
+
+/* Large green checkmark */
+.checkmark {
+  font-size: 48px;
+  color: #28a745;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* Filters container */
+.filters {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filters select,
+.filters input {
+  flex: 1 1 200px;
+  max-width: 300px;
+}
+
+/* WhatsApp button */
+#whatsapp-btn {
+  position: fixed;
+  bottom: 60px;
+  right: 20px;
+  background-color: #25d366;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+#whatsapp-btn img {
+  width: 35px;
+  height: 35px;
+}
+
+/* Small scrollbar style for horizontal */
+.scroll-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background: #007bff;
+  border-radius: 4px;
+}
+
+.scroll-container::-webkit-scrollbar-track {
+  background: #e1e1e1;
+}
+
+/* Responsive */
+@media(max-width: 600px) {
+  .filters {
+    flex-direction: column;
+  }
+}
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+     /* Estilos para pantalla de inicio logo */
+    #logo-inicio {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #0a1e4a; /* azul oscuro */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      color: white;
+      user-select: none;
+    }
+
+    /* Texto principal GEPRO */
+    #logo-inicio h1 {
+      font-size: 4rem;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #fff;
+      animation: brilloPulsante 2.5s infinite;
+      text-shadow:
+        0 0 5px #fff,
+        0 0 10px #fff,
+        0 0 20px #1e90ff,
+        0 0 30px #1e90ff,
+        0 0 40px #1e90ff,
+        0 0 55px #1e90ff,
+        0 0 75px #1e90ff;
+    }
+
+    /* Versión */
+    #logo-inicio .version {
+      font-size: 0.9rem;
+      margin-top: 8px;
+      font-weight: 600;
+      color: #cbd5e1; /* blanco grisáceo */
+      opacity: 0.8;
+      text-shadow: 0 0 5px #a8b8d8;
+      animation: brilloVersion 2.5s infinite;
+      user-select: text;
+    }
+
+    /* Animación de brillo pulsante */
+    @keyframes brilloPulsante {
+      0%, 100% {
+        text-shadow:
+          0 0 5px #fff,
+          0 0 10px #fff,
+          0 0 20px #1e90ff,
+          0 0 30px #1e90ff,
+          0 0 40px #1e90ff,
+          0 0 55px #1e90ff,
+          0 0 75px #1e90ff;
+        color: #fff;
+      }
+      50% {
+        text-shadow:
+          0 0 10px #a3c1ff,
+          0 0 20px #a3c1ff,
+          0 0 30px #5a8dee,
+          0 0 40px #5a8dee,
+          0 0 50px #5a8dee,
+          0 0 60px #5a8dee,
+          0 0 80px #5a8dee;
+        color: #d0e3ff;
+      }
+    }
+
+    /* Brillo sutil versión */
+    @keyframes brilloVersion {
+      0%, 100% {
+        opacity: 0.8;
+        text-shadow: 0 0 5px #a8b8d8;
+      }
+      50% {
+        opacity: 1;
+        text-shadow: 0 0 10px #a8b8d8;
+      }
+    }
+
+    /* Ocultar con transición */
+    #logo-inicio.hidden {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.6s ease;
+    }
+    
+</style>
+
+
+
+
+<body>
+    
+    <!-- Logo pantalla inicio -->
+  <div id="logo-inicio" aria-label="Pantalla de inicio de la aplicación GEPRO">
+    <h1>GEPRO</h1>
+    <div class="version">v1.1</div>
+  </div>
+
+  <!-- Contenido real de la página -->
+  <div id="contenido-principal" style="display:none;">
+   
+  </div>
+  
+    
+    
+    
+    
+    
+
+
+
+<!-- Login Container -->
+<div id="login-container" class="container" style="display:none;">
+  <h2>Iniciar Sesión</h2>
+  <form id="login-form">
+    <label for="username">Usuario:</label>
+    <input type="text" id="username" required autocomplete="username" />
+    <label for="password">Contraseña:</label>
+    <input type="password" id="password" required autocomplete="current-password" />
+    <button type="submit">Ingresar</button>
+  </form>
+</div>
+
+<!-- Main app content -->
+<div id="app" style="display:none;">
+  <div class="container">
+    <h2>Tasa BCV del día (Bs/USD):</h2>
+    <input type="number" id="tasa-bcv" step="0.01" min="0" />
+    
+    <Center>
+    <button id="guardar-tasa">Guardar Tasa</button>
+    </Center>
+    <p><strong>Tasa actual:</strong> <span id="tasa-actual"></span> Bs/USD</p>
+
+<Center>
+    <h2>Agregar Producto</h2>
+    <form id="producto-form">
+      
+      </Center>
+      <labelfor="nombre-producto">Nombre del producto:</label>
+      
+      
+      <input type="text" id="nombre-producto" placeholder="Nombre del producto" required />
+
+      <label for="tipo-unidad">Tipo</label>
+      <select id="tipo-unidad" required>
+        <option value="Unidad">Unidad</option>
+        <option value="kg">Kg</option>
+        <option value="Paca">Paca</option>
+      </select>
+
+      <label for="categoria-producto">Seleccione una categoría:</label>
+      <select id="categoria-producto" required>
+        <option value="">-- Seleccione categoría --</option>
+        <option value="Rubro">Rubro</option>
+        <option value="Víveres">Víveres</option>
+        <option value="Charcutería">Charcutería</option>
+        <option value="Bebidas">Bebidas</option>
+        <option value="Limpieza">Limpieza</option>
+        <option value="Vicio">Vicio</option>
+        <option value="Otros">Otros</option>
+      </select>
+
+      <label for="costo-producto"><strong>Costo por producto (Bs):</strong></label>
+      <input type="number" id="costo-producto" min="0" step="0.01" placeholder="Costo en Bs" required />
+
+      <label for="cantidad-paca"><strong>Cantidad de producto:</strong> <small>(por unidad)</small></label>
+<input type="number" id="cantidad-paca" min="1" value=" " />
+
+      <label for="fecha-producto"><strong>Fecha:</strong></label>
+      <input type="date" id="fecha-producto" required />
+
+      <label for="ganancia-porcentaje">Ganancia %:</label>
+      <input type="number" id="ganancia-porcentaje" min="0" max="100" step="0.01" placeholder="Introducir porcentaje de ganancia" required />
+
+<div>
+<Center>
+      <button type="submit" id="btn-agregar">Agregar Producto</button>
+        
+    <div class="btn-container" style="margin-top:20px;">
+      <button id="btn-tabla">Ir a Tabla</button>
+      
+      </Center>
+     </div>
+     <Center>
+    <div> 
+      <button id="btn-instrucciones">Instrucciones</button>
+      
+       <button id="btn-logout" style="background-color:#d9534f;">Cerrar Sesión</button>
+    </div>
+</Center>
+
+
+    <div class="filters">
+      <input type="text" id="buscar-nombre" placeholder="Buscar por nombre..." />
+      <select id="filtrar-categoria">
+        <option value="">Filtrar por categoría</option>
+        <option value="Rubro">Rubro</option>
+        <option value="Víveres">Víveres</option>
+        <option value="Charcutería">Charcutería</option>
+        <option value="Bebidas">Bebidas</option>
+        <option value="Limpieza">Limpieza</option>
+        <option value="Vicio">Vicio</option>
+        <option value="Otros">Otros</option>
+      </select>
+    </div>
+
+    <h3>Lista de Productos</h3>
+    <div class="scroll-container" id="lista-productos-container">
+      <table id="tabla-productos" aria-label="Tabla de productos">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Tipo</th>
+            <th>Categoría</th>
+            <th>Costo Bs</th>
+            <th>Cantidad de producto</th>
+            <th>Fecha</th>
+            <th>Ganancia %</th>
+            <th>Precio Bs Total</th>
+            <th>Precio $ Total</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="productos-tbody">
+          <!-- Productos se agregarán aquí -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="confirmacion" class="confirmation">
+    <div class="checkmark">✔️</div>
+    Guardado con éxito
+  </div>
+</div>
+
+<footer>
+  Calculo Gepro
+</footer>
+
+<script>
+    
+    
+    // script.js
+
+// Variables globales
+let productos = [];
+let tasaBCV = 219.87; // valor por defecto, se sobreescribe si hay guardado
+
+// Mostrar splash y ocultarlo después de 4 segundos solo la primera vez
+document.addEventListener('DOMContentLoaded', () => {
+  const splash = document.getElementById('splash');
+  const app = document.getElementById('app');
+  const loginContainer = document.getElementById('login-container');
+
+  // Manejo splash: solo mostrar si no está logueado
+  if (!localStorage.getItem('login')) {
+    splash.style.display = 'flex';
+    loginContainer.style.display = 'none';
+    app.style.display = 'none';
+
+    setTimeout(() => {
+      splash.style.display = 'none';
+      loginContainer.style.display = 'block';
+    }, 4000);
+  } else {
+    splash.style.display = 'none';
+    loginContainer.style.display = 'none';
+    app.style.display = 'block';
+    inicializarApp();
+  }
+});
+
+// Funciones de login manejadas en login.js (ver siguiente)
+
+// Función para inicializar app después de login
+function inicializarApp() {
+  cargaDatos();
+  inicializarTasaBCV();
+  renderTablaProductos();
+  configurarEventos();
+}
+
+// Carga productos y tasa BCV desde localStorage
+function cargaDatos() {
+  const productosGuardados = localStorage.getItem('productos');
+  if (productosGuardados) {
+    productos = JSON.parse(productosGuardados);
+  } else {
+    productos = [];
+  }
+
+  const tasaGuardada = localStorage.getItem('tasaBCV');
+  if (tasaGuardada) {
+    tasaBCV = parseFloat(tasaGuardada);
+  }
+}
+
+// Inicializar tasa BCV en input y display
+function inicializarTasaBCV() {
+  const tasaInput = document.getElementById('tasa-bcv');
+  const tasaActualDisplay = document.getElementById('tasa-actual');
+  tasaInput.value = tasaBCV.toFixed(2);
+  tasaActualDisplay.textContent = tasaBCV.toFixed(2);
+}
+
+// Guardar productos en localStorage
+function guardarProductos() {
+  localStorage.setItem('productos', JSON.stringify(productos));
+}
+
+// Guardar tasa BCV en localStorage
+function guardarTasaBCV(nuevaTasa) {
+  tasaBCV = nuevaTasa;
+  localStorage.setItem('tasaBCV', tasaBCV);
+  document.getElementById('tasa-actual').textContent = tasaBCV.toFixed(2);
+}
+
+// Calcular precios totales con ganancia y cantidad paca
+function calcularPrecios(costoBs, gananciaPct, cantidadPaca) {
+  const costoConGanancia = costoBs * (1 + gananciaPct / 100);
+  const totalBs = costoConGanancia * cantidadPaca;
+  const totalUsd = totalBs / tasaBCV;
+  return {
+    totalBs: totalBs.toFixed(2),
+    totalUsd: totalUsd.toFixed(2),
+    costoConGanancia: costoConGanancia.toFixed(2)
+  };
+}
+
+// Renderizar tabla de productos con filtros
+function renderTablaProductos() {
+  const tbody = document.getElementById('productos-tbody');
+  tbody.innerHTML = '';
+
+  const filtroNombre = document.getElementById('buscar-nombre').value.trim().toLowerCase();
+  const filtroCategoria = document.getElementById('filtrar-categoria').value;
+
+  let productosFiltrados = productos;
+
+  if (filtroNombre) {
+    productosFiltrados = productosFiltrados.filter(p => p.nombre.toLowerCase().includes(filtroNombre));
+  }
+  if (filtroCategoria) {
+    productosFiltrados = productosFiltrados.filter(p => p.categoria === filtroCategoria);
+  }
+
+  productosFiltrados.forEach((p, index) => {
+    const precios = calcularPrecios(p.costoBs, p.gananciaPct, p.cantidadPaca);
+    const tr = document.createElement('tr');
+
+    tr.innerHTML = `
+      <td>${p.nombre}</td>
+      <td>${p.unidad}</td>
+      <td>${p.categoria}</td>
+      <td>${p.costoBs.toFixed(2)}</td>
+      <td>${p.cantidadPaca}</td>
+      <td>${p.fecha}</td>
+      <td>${p.gananciaPct.toFixed(0)}</td>
+      <td>${precios.totalBs}</td>
+      <td>${precios.totalUsd}</td>
+      <td>
+        <button class="vender-btn" data-index="${index}">Vender</button>
+        <button class="editar-btn" data-index="${index}">Editar</button>
+        <button class="eliminar-btn" data-index="${index}">Eliminar</button>
+      </td>
+    `;
+
+    tbody.appendChild(tr);
+  });
+
+  agregarEventosTabla();
+}
+
+// Agregar eventos a botones de la tabla (vender, editar, eliminar)
+function agregarEventosTabla() {
+  const tbody = document.getElementById('productos-tbody');
+
+  tbody.querySelectorAll('.eliminar-btn').forEach(btn => {
+    btn.onclick = () => {
+      const i = parseInt(btn.dataset.index);
+      if (confirm(`¿Eliminar producto "${productos[i].nombre}"?`)) {
+        productos.splice(i, 1);
+        guardarProductos();
+        renderTablaProductos();
+        mostrarConfirmacion();
+      }
+    };
+  });
+
+  tbody.querySelectorAll('.editar-btn').forEach(btn => {
+    btn.onclick = () => {
+      const i = parseInt(btn.dataset.index);
+      editarProducto(i);
+    };
+  });
+
+  tbody.querySelectorAll('.vender-btn').forEach(btn => {
+    btn.onclick = () => {
+      const i = parseInt(btn.dataset.index);
+      venderProducto(i);
+    };
+  });
+}
+
+// Función para mostrar mensaje de confirmación
+function mostrarConfirmacion() {
+  const confirmacion = document.getElementById('confirmacion');
+  confirmacion.style.display = 'block';
+  setTimeout(() => {
+    confirmacion.style.display = 'none';
+  }, 2000);
+}
+
+// Función para editar producto (carga datos en formulario)
+function editarProducto(index) {
+  const p = productos[index];
+  document.getElementById('nombre-producto').value = p.nombre;
+  document.getElementById('tipo-unidad').value = p.unidad;
+  document.getElementById('categoria-producto').value = p.categoria;
+  document.getElementById('costo-producto').value = p.costoBs;
+  document.getElementById('cantidad-paca').value = p.cantidadPaca;
+  document.getElementById('fecha-producto').value = p.fecha;
+  document.getElementById('ganancia-porcentaje').value = p.gananciaPct;
+
+  const btnAgregar = document.getElementById('btn-agregar');
+  btnAgregar.textContent = 'Guardar Cambios';
+
+  // Cambiar el evento submit para guardar cambios
+  const form = document.getElementById('producto-form');
+  form.onsubmit = function (e) {
+    e.preventDefault();
+
+    // Validar y actualizar producto
+    const nombre = document.getElementById('nombre-producto').value.trim();
+    const unidad = document.getElementById('tipo-unidad').value;
+    const categoria = document.getElementById('categoria-producto').value;
+    const costoBs = parseFloat(document.getElementById('costo-producto').value);
+    const cantidadPaca = parseInt(document.getElementById('cantidad-paca').value);
+    const fecha = document.getElementById('fecha-producto').value;
+    const gananciaPct = parseFloat(document.getElementById('ganancia-porcentaje').value);
+
+    if (!nombre || !categoria || isNaN(costoBs) || isNaN(cantidadPaca) || !fecha || isNaN(gananciaPct)) {
+      alert('Por favor complete todos los campos correctamente.');
+      return;
+    }
+
+    productos[index] = { nombre, unidad, categoria, costoBs, cantidadPaca, fecha, gananciaPct };
+
+    guardarProductos();
+    renderTablaProductos();
+    mostrarConfirmacion();
+
+    form.reset();
+    document.getElementById('cantidad-paca').value = 24;
+    btnAgregar.textContent = 'Agregar Producto';
+
+    // Restaurar evento submit normal
+    form.onsubmit = agregarProductoSubmit;
+  };
+}
+
+// Función para vender producto (modal simple)
+function venderProducto(index) {
+  const p = productos[index];
+
+  const modal = document.createElement('div');
+  modal.style.position = 'fixed';
+  modal.style.top = '0';
+  modal.style.left = '0';
+  modal.style.right = '0';
+  modal.style.bottom = '0';
+  modal.style.backgroundColor = 'rgba(0,0,0,0.7)';
+  modal.style.display = 'flex';
+  modal.style.justifyContent = 'center';
+  modal.style.alignItems = 'center';
+  modal.style.zIndex = '10000';
+
+  modal.innerHTML = `
+    <div style="background:white; color:black; padding:20px; border-radius:10px; max-width:400px; width:90%;">
+      <h3>Vender producto: ${p.nombre}</h3>
+      <label for="cantidad-vender">Cantidad a vender (máx ${p.cantidadPaca}):</label>
+      <input type="number" id="cantidad-vender" min="1" max="${p.cantidadPaca}" value="1" />
+      <label for="tipo-pago">Tipo de pago:</label>
+      <select id="tipo-pago">
+        <option value="Pago Móvil">Pago Móvil</option>
+        <option value="Efectivo">Efectivo</option>
+        <option value="Crédito">Crédito</option>
+        <option value="Débito">Débito</option>
+      </select>
+      <div style="margin-top:15px; text-align:right;">
+        <button id="cancelar-venta" style="margin-right:10px;">Cancelar</button>
+        <button id="confirmar-venta">Confirmar Venta</button>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+
+  modal.querySelector('#cancelar-venta').onclick = () => {
+    document.body.removeChild(modal);
+  };
+
+  modal.querySelector('#confirmar-venta').onclick = () => {
+    const cantidadVender = parseInt(modal.querySelector('#cantidad-vender').value);
+    const tipoPago = modal.querySelector('#tipo-pago').value;
+
+    if (isNaN(cantidadVender) || cantidadVender < 1 || cantidadVender > p.cantidadPaca) {
+      alert('Cantidad inválida.');
+      return;
+    }
+
+    productos[index].cantidadPaca -= cantidadVender;
+
+    guardarProductos();
+    renderTablaProductos();
+    mostrarConfirmacion();
+
+    // Aquí se puede extender funcionalidad para registrar venta con tipoPago si se desea
+
+    document.body.removeChild(modal);
+  };
+}
+
+// Función para agregar producto desde formulario
+function agregarProductoSubmit(e) {
+  e.preventDefault();
+
+  const nombre = document.getElementById('nombre-producto').value.trim();
+  const unidad = document.getElementById('tipo-unidad').value;
+  const categoria = document.getElementById('categoria-producto').value;
+  const costoBs = parseFloat(document.getElementById('costo-producto').value);
+  const cantidadPaca = parseInt(document.getElementById('cantidad-paca').value);
+  const fecha = document.getElementById('fecha-producto').value;
+  const gananciaPct = parseFloat(document.getElementById('ganancia-porcentaje').value);
+
+  if (!nombre || !categoria || isNaN(costoBs) || isNaN(cantidadPaca) || !fecha || isNaN(gananciaPct)) {
+    alert('Por favor complete todos los campos correctamente.');
+    return;
+  }
+
+  productos.push({ nombre, unidad, categoria, costoBs, cantidadPaca, fecha, gananciaPct });
+
+  guardarProductos();
+  renderTablaProductos();
+  mostrarConfirmacion();
+
+  e.target.reset();
+  document.getElementById('cantidad-paca').value = 24;
+}
+
+// Configuración de eventos al cargar app
+function configurarEventos() {
+  // Guardar tasa BCV
+  document.getElementById('guardar-tasa').addEventListener('click', () => {
+    const val = parseFloat(document.getElementById('tasa-bcv').value);
+    if (isNaN(val) || val <= 0) {
+      alert('Por favor, introduzca una tasa válida mayor a cero.');
+      return;
+    }
+    guardarTasaBCV(val);
+    mostrarConfirmacion();
+    renderTablaProductos();
+  });
+
+  // Filtros
+  document.getElementById('buscar-nombre').addEventListener('input', () => {
+    renderTablaProductos();
+  });
+  document.getElementById('filtrar-categoria').addEventListener('change', () => {
+    renderTablaProductos();
+  });
+
+  // Navegación botones
+  document.getElementById('btn-tabla').addEventListener('click', () => {
+    window.location.href = 'tabla.html';
+  });
+  document.getElementById('btn-instrucciones').addEventListener('click', () => {
+    window.location.href = 'instrucciones.html';
+  });
+  document.getElementById('btn-logout').addEventListener('click', () => {
+    localStorage.removeItem('login');
+    location.reload();
+  });
+
+  // Form agregar producto
+  document.getElementById('producto-form').onsubmit = agregarProductoSubmit;
+}
+
+    
+    
+    // login.js
+
+document.addEventListener('DOMContentLoaded', () => {
+  const loginForm = document.getElementById('login-form');
+  const loginContainer = document.getElementById('login-container');
+  const app = document.getElementById('app');
+
+  // Usuario y contraseña hardcodeados para demo (puedes cambiar)
+  const usuarioValido = 'admin';
+  const passwordValido = '1234';
+
+  // Comprobar si ya está logueado
+  if (localStorage.getItem('login')) {
+    loginContainer.style.display = 'none';
+    app.style.display = 'block';
+    // Inicializar app (desde script.js)
+    if (typeof inicializarApp === 'function') {
+      inicializarApp();
+    }
+  } else {
+    loginContainer.style.display = 'block';
+    app.style.display = 'none';
+  }
+
+  loginForm.addEventListener('submit', e => {
+    e.preventDefault();
+
+    const usuarioInput = document.getElementById('username').value.trim();
+    const passwordInput = document.getElementById('password').value;
+
+    if (usuarioInput === usuarioValido && passwordInput === passwordValido) {
+      // Guardar login en localStorage
+      localStorage.setItem('login', usuarioInput);
+
+      // Ocultar login y mostrar app
+      loginContainer.style.display = 'none';
+      app.style.display = 'block';
+
+      // Inicializar app (desde script.js)
+      if (typeof inicializarApp === 'function') {
+        inicializarApp();
+      }
+    } else {
+      alert('Usuario o contraseña incorrectos.');
+    }
+  });
+});
+
+    
+    
+    
+    
+    
+    
+    
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      const logo = document.getElementById('logo-inicio');
+      const contenido = document.getElementById('contenido-principal');
+
+      if (!sessionStorage.getItem('logoMostrado')) {
+        contenido.style.display = 'none';
+        logo.style.display = 'flex';
+
+        setTimeout(() => {
+          logo.classList.add('hidden');
+          setTimeout(() => {
+            logo.style.display = 'none';
+            contenido.style.display = 'block';
+          }, 600); // espera la transición
+          sessionStorage.setItem('logoMostrado', 'true');
+        }, 2500); // duración logo 2.5 segundos
+      } else {
+        logo.style.display = 'none';
+        contenido.style.display = 'block';
+      }
+    });
+    
+</script>
+</body>
+</html>

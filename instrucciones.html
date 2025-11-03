@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GEPRO - Instrucciones</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+
+<style>
+    
+    /* styles.css */
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #001f3f; /* azul oscuro */
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 900px;
+  margin: 20px auto;
+  background: white;
+  color: black;
+  border: 3px solid orange;
+  border-radius: 10px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+h1, h2, h3 {
+  color: #007bff;
+}
+
+footer {
+  background-color: #001f3f;
+  text-align: center;
+  padding: 10px;
+  font-size: 0.9em;
+  color: white;
+  margin-top: auto;
+  border-top: 1px solid #004080;
+}
+
+/* Splash screen styles */
+#splash {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: #001f3f;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  color: white;
+  font-weight: bold;
+  font-family: 'Segoe UI Black', sans-serif;
+}
+
+#splash .logo-text {
+  font-size: 64px;
+  text-shadow: 0 0 15px #00aaff;
+  margin: 0;
+}
+
+#splash .version {
+  font-size: 12px;
+  margin-top: -10px;
+  color: #cceeff;
+}
+
+/* Forms */
+form label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+input[type=text], input[type=number], select {
+  width: 100%;
+  padding: 8px 6px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-size: 1em;
+}
+
+input[readonly] {
+  background: #eee;
+}
+
+button {
+  margin-top: 15px;
+  background-color: #0056b3;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  font-size: 1em;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #003d7a;
+}
+
+/* Confirmation message */
+.confirmation {
+  background-color: #d4edda;
+  border: 2px solid #28a745;
+  color: #155724;
+  font-size: 1.2em;
+  font-weight: bold;
+  text-align: center;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 10px;
+  display: none;
+}
+
+/* Scroll horizontal container */
+.scroll-container {
+  overflow-x: auto;
+  margin-top: 20px;
+  border: 1px solid #ccc;
+  white-space: nowrap;
+  background-color: #f5f5f5;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+/* Table styles */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 700px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+th {
+  background-color: #007bff;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+tr:nth-child(even) {
+  background-color: #f2f2f2;
+  color: black;
+}
+
+/* Buttons container */
+.btn-container > button {
+  margin: 5px 10px 5px 0;
+}
+
+/* Login container */
+#login-container {
+  max-width: 400px;
+  margin: 80px auto 20px;
+  background: white;
+  border: 3px solid orange;
+  border-radius: 10px;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+#login-container label {
+  color: black;
+}
+
+#login-container input {
+  font-size: 1em;
+  padding: 7px;
+  margin-top: 6px;
+}
+
+#login-container button {
+  width: 100%;
+}
+
+/* Large green checkmark */
+.checkmark {
+  font-size: 48px;
+  color: #28a745;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* Filters container */
+.filters {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filters select,
+.filters input {
+  flex: 1 1 200px;
+  max-width: 300px;
+}
+
+/* WhatsApp button */
+#whatsapp-btn {
+  position: fixed;
+  bottom: 60px;
+  right: 20px;
+  background-color: #25d366;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+#whatsapp-btn img {
+  width: 35px;
+  height: 35px;
+}
+
+/* Small scrollbar style for horizontal */
+.scroll-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background: #007bff;
+  border-radius: 4px;
+}
+
+.scroll-container::-webkit-scrollbar-track {
+  background: #e1e1e1;
+}
+
+/* Responsive */
+@media(max-width: 600px) {
+  .filters {
+    flex-direction: column;
+  }
+}
+    
+    
+       
+</style>
+
+
+
+<body>
+    <Center>
+    <h3>Buscador Google</h3>
+    <form id="googleSearchForm" target="_blank" rel="noopener">
+      <input type="search" id="googleSearchInput" placeholder="Buscar en Google..." required />
+      <button type="submit" title="Buscar Google">🔍</button>
+    </form>
+  </section>
+</main>
+
+<div id="messageContainer" class="message-container hidden"></div>
+    
+    
+  <div class="container">
+    <h2>Instrucciones de Uso de la Aplicación GEPRO</h2>
+    <p><strong>Bienvenido a GEPRO, la aplicación para contabilizar productos de alimentos.</strong></p>
+
+    <h3>Cómo usar la aplicación</h3>
+    <ul>
+      <li>Inicie sesión con su usuario y contraseña para acceder a la aplicación.</li>
+      <li>En la página principal, puede agregar productos con su nombre, tipo de unidad, categoría, costo en Bs, cantidad por paca (ejemplo: una paca de arroz tiene 24 unidades), fecha y porcentaje de ganancia.</li>
+      <li>La cantidad por paca y la fecha son campos no editables para evitar errores.</li>
+      <li>La tasa de cambio BCV es editable y debe mantenerse actualizada para calcular precios en dólares.</li>
+      <li>Puede buscar productos por nombre y filtrar por categorías: Rubro, Víveres, Charcutería, Bebidas, Limpieza, Vicio y Otros.</li>
+      <li>Para cada producto, puede vender (seleccionando tipo de pago), editar, añadir o eliminar.</li>
+      <li>La información se guarda localmente en su navegador y se mantiene aunque cambie de página.</li>
+      <li>En la página tabla podrá ver toda la información en un scroll horizontal, actualizarla, guardarla, eliminar productos individualmente y usar una calculadora de precios.</li>
+      <li>Puede enviar la lista de productos por WhatsApp con un botón dedicado.</li>
+      <li>Si pierde conexión a internet, la aplicación sigue funcionando con la información guardada localmente.</li>
+      <li> 
+          El formulario envía la consulta ingresada por el usuario a la URL de búsqueda de Google y muestra los resultados en la página de Google.
+
+El formulario tiene un campo de entrada de texto donde el usuario puede ingresar su consulta de búsqueda y un botón de enviar que envía la consulta a Google. Al hacer clic en el botón de enviar, el usuario será redirigido a la página de resultados de Google con los resultados de la búsqueda.
+      </li>
+    </ul>
+
+    <h3>Reglas y buenas prácticas</h3>
+    <ul>
+      <li>No modificar el código fuente para mantener la integridad de los datos.</li>
+      <li>Respetar las categorías predeterminadas para un mejor orden y filtrado.</li>
+      <li>Mantener actualizada la tasa BCV para cálculos precisos.</li>
+      <li>No compartir información sensible fuera de esta aplicación.</li>
+      <li>Usar el botón de cerrar sesión si otra persona va a usar el dispositivo.</li>
+      <li>Guardar la información frecuentemente para evitar pérdidas de datos.</li>
+    </ul>
+
+    <h3>Instituciones y referencias</h3>
+    <ul>
+      <li>El cálculo de la tasa BCV está basado en datos del Banco Central de Venezuela (BCV).</li>
+      <li>La aplicación fue desarrollada para facilitar la gestión de inventarios y ventas en pequeños comercios de alimentos.</li>
+      <li>Para soporte técnico, contacte con el desarrollador o equipo responsable.</li>
+    </ul>
+
+    <button id="btn-volver-instrucciones">Volver a Página Principal</button>
+  </div>
+
+  <footer>
+    Calculo Gepro
+  </footer>
+
+  <script>
+    document.getElementById('btn-volver-instrucciones').addEventListener('click', () => {
+      window.location.href = 'index.html';
+    });
+    
+    
+    
+    
+    
+    
+     const googleSearchForm = document.getElementById("googleSearchForm");
+const googleSearchInput = document.getElementById("googleSearchInput");
+const darkModeToggle = document.getElementById("darkModeToggle");
+const messageContainer = document.getElementById("messageContainer");
+
+function showMessage(msg) {
+  messageContainer.textContent = msg;
+  messageContainer.classList.remove("hidden");
+  setTimeout(() => messageContainer.classList.add("hidden"), 3000);
+}
+
+function loadDarkMode() {
+  const dark = localStorage.getItem("gep_darkMode");
+  if (dark === "true") {
+    document.body.classList.add("dark-mode");
+  }
+}
+
+function toggleDarkMode() {
+  const isDark = document.body.classList.toggle("dark-mode");
+  localStorage.setItem("gep_darkMode", isDark);
+}
+
+googleSearchForm.onsubmit = (e) => {
+  e.preventDefault();
+  const query = googleSearchInput.value.trim();
+  if (!query) {
+    alert("Ingrese un término de búsqueda");
+    return;
+  }
+  const url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+  window.open(url, "_blank", "noopener");
+  showMessage(`✔️ Buscando "${query}" en Google...`);
+};
+
+darkModeToggle.onclick = toggleDarkMode;
+
+window.onload = () => {
+  loadDarkMode();
+};
+
+    
+  </script>
+</body>
+</html>

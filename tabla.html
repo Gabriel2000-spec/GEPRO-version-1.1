@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GEPRO - Tabla de Productos</title>
+  <style>
+    /* Reset y básicos */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0 10px 50px;
+      background-color: #f0f0f0;
+      color: #333;
+    }
+    h2 {
+      text-align: center;
+      margin-top: 15px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    /* Scroll horizontal para tabla */
+    .scroll-container {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-top: 15px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+    }
+    th, td {
+      padding: 8px 10px;
+      border: 1px solid #ddd;
+      white-space: nowrap;
+      text-align: left;
+    }
+    th {
+      background-color: #4CAF50;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    /* Botones */
+    .btn-container {
+      margin-top: 15px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .btn-container button {
+      flex: 1 1 140px;
+      padding: 10px 15px;
+      background-color: #4CAF50;
+      border: none;
+      color: white;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .btn-container button:hover {
+      background-color: #45a049;
+    }
+
+    /* Calculadora */
+    #calculadora-container {
+      max-width: 400px;
+      margin: 25px auto 0;
+      background: #fafafa;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      display: none;
+    }
+    #calculadora-container h3 {
+      margin-top: 0;
+      text-align: center;
+    }
+    #calculadora-form label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+    #calculadora-form input, #calculadora-form button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    #calculadora-form button {
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+      border: none;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    #calculadora-form button:hover {
+      background-color: #45a049;
+    }
+    #resultado-calculadora {
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    /* Botón flotante WhatsApp */
+    #whatsapp-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25d366;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background-color 0.3s ease;
+      z-index: 1000;
+    }
+    #whatsapp-btn img {
+      width: 28px;
+      height: 28px;
+    }
+    #whatsapp-btn:hover {
+      background-color: #1ebe57;
+    }
+
+    /* Responsive para móviles */
+    @media (max-width: 700px) {
+      body {
+        padding: 10px 5px 60px;
+      }
+      .btn-container {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .btn-container button {
+        flex: 1 1 100%;
+      }
+      table, th, td {
+        font-size: 0.9rem;
+      }
+      #calculadora-container {
+        max-width: 100%;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 12px 0;
+      margin-top: 25px;
+      color: #666;
+      font-size: 0.9rem;
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    let mensaje = 'Lista de productos GEPRO:\n';
+
+productosTabla.forEach(p => {
+  const precios = calcularPrecios(p.costoBs, p.gananciaPct, p.cantidadPaca);
+  mensaje += `\nNombre: 
+  ${p.nombre}\n____
+  ${p.unidad}\nCategoría: 
+  ${p.categoria}\nCosto Bs: 
+  ${p.costoBs.toFixed(2)}\nCantidad paca: 
+  ${p.cantidadPaca}\nFecha: ${p.fecha}\nGanancia %: 
+  ${p.gananciaPct.toFixed(0)}\nPrecio Total Bs: 
+  ${precios.totalBs}\nPrecio Total USD: ${precios.totalUsd}\n--------------------`;
+});
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Tabla de Productos</h2>
+    <div class="scroll-container" aria-label="Tabla de productos con scroll horizontal">
+      <table id="tabla-completa" role="table" aria-describedby="tabla-descripcion">
+        <caption id="tabla-descripcion" style="caption-side: bottom; text-align:center; font-style: italic; padding-top: 6px;">
+          Desplácese horizontalmente para ver toda la información.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Unidad</th>
+            <th scope="col">Categoría</th>
+            <th scope="col">Costo Bs</th>
+            <th scope="col">Cantidad de productos</th>
+            <th scope="col">Fecha</th>
+            <th scope="col">Ganancia %</th>
+            <th scope="col">Precio Bs Total</th>
+            <th scope="col">Precio $ Total</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-completa-tbody">
+          <!-- Filas generadas por JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="btn-container" role="region" aria-label="Controles de tabla">
+      <button id="btn-actualizar" type="button">Actualizar Tabla</button>
+      <button id="btn-guardar" type="button">Guardar Información</button>
+      <button id="btn-calculadora" type="button" aria-expanded="false" aria-controls="calculadora-container">Calculadora de Precios</button>
+      <button id="btn-volver" type="button">Volver a Página Principal</button>
+    </div>
+
+    <section id="calculadora-container" aria-live="polite" aria-hidden="true">
+      <h3>Calculadora de Precios Totales</h3>
+      <form id="calculadora-form" aria-label="Formulario calculadora de precios">
+        <label for="calc-costo">Costo por producto (Bs):</label>
+        <input type="number" id="calc-costo" min="0" step="0.01" required />
+
+        <label for="calc-ganancia">Ganancia %:</label>
+        <input type="number" id="calc-ganancia" min="0" max="100" step="0.01" required />
+
+        <label for="calc-cantidad">Cantidad de producto:</label>
+        <input type="number" id="calc-cantidad" min="1" step="1" required />
+
+        <label for="calc-tasa">Tasa BCV (Bs/USD):</label>
+        <input type="number" id="calc-tasa" min="0.01" step="0.01" required />
+
+        <button type="submit">Calcular</button>
+      </form>
+      <div id="resultado-calculadora"></div>
+    </section>
+  </div>
+
+  <button id="whatsapp-btn" title="Enviar info por WhatsApp" aria-label="Enviar información por WhatsApp">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
+  </button>
+
+  <footer>Calculo Gepro</footer>
+
+  <script>
+    // Variables globales
+    let productosTabla = [];
+    let tasaBCVTabla = 219.87; // valor por defecto
+
+    // Cargar datos de localStorage
+    function cargarDatos() {
+      const productosGuardados = localStorage.getItem('productos');
+      productosTabla = productosGuardados ? JSON.parse(productosGuardados) : [];
+
+      const tasaGuardada = localStorage.getItem('tasaBCV');
+      if (tasaGuardada) {
+        tasaBCVTabla = parseFloat(tasaGuardada);
+      }
+    }
+
+    // Calcular precios totales
+    function calcularPrecios(costoBs, gananciaPct, cantidadPaca) {
+      const costoConGanancia = costoBs * (1 + gananciaPct / 100);
+      const totalBs = costoConGanancia * cantidadPaca;
+      const totalUsd = totalBs / tasaBCVTabla;
+      return {
+        totalBs: totalBs.toFixed(2),
+        totalUsd: totalUsd.toFixed(2),
+        costoConGanancia: costoConGanancia.toFixed(0)
+      };
+    }
+
+    // Renderizar tabla completa
+    function renderTabla() {
+      const tbody = document.getElementById('tabla-completa-tbody');
+      tbody.innerHTML = '';
+
+      productosTabla.forEach((p, i) => {
+        const precios = calcularPrecios(p.costoBs, p.gananciaPct, p.cantidadPaca);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${p.nombre}</td>
+          <td>${p.unidad}</td>
+          <td>${p.categoria}</td>
+          <td>${p.costoBs.toFixed(2)}</td>
+          <td>${p.cantidadPaca}</td>
+          <td>${p.fecha}</td>
+          <td>${p.gananciaPct.toFixed(2)}</td>
+          <td>${precios.totalBs}</td>
+          <td>${precios.totalUsd}</td>
+          <td>
+            <button class="eliminar-btn" data-index="i"aria−label="Eliminarproducto{i}" aria-label="Eliminar productoi"aria−label="Eliminarproducto{p.nombre}">Eliminar</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // Añadir eventos eliminar
+      tbody.querySelectorAll('.eliminar-btn').forEach(btn => {
+        btn.onclick = () => {
+          const i = parseInt(btn.dataset.index);
+          if (confirm(`¿Eliminar producto "${productosTabla[i].nombre}"?`)) {
+            productosTabla.splice(i, 1);
+            guardarDatos();
+            renderTabla();
+          }
+        };
+      });
+    }
+
+    // Guardar datos en localStorage
+    function guardarDatos() {
+      localStorage.setItem('productos', JSON.stringify(productosTabla));
+      localStorage.setItem('tasaBCV', tasaBCVTabla);
+      alert('Información guardada correctamente.');
+    }
+
+    // Botón actualizar tabla
+    document.getElementById('btn-actualizar').addEventListener('click', () => {
+      cargarDatos();
+      renderTabla();
+    });
+
+    // Botón guardar
+    document.getElementById('btn-guardar').addEventListener('click', () => {
+      guardarDatos();
+    });
+
+    // Botón volver a principal
+    document.getElementById('btn-volver').addEventListener('click', () => {
+      window.location.href = 'index.html';
+    });
+
+    // Botón calculadora mostrar/ocultar
+    document.getElementById('btn-calculadora').addEventListener('click', () => {
+      const calcContainer = document.getElementById('calculadora-container');
+      const btnCalc = document.getElementById('btn-calculadora');
+      if (calcContainer.style.display === 'none' || !calcContainer.style.display) {
+        calcContainer.style.display = 'block';
+        btnCalc.setAttribute('aria-expanded', 'true');
+        // Poner tasa BCV actual en input calculadora
+        document.getElementById('calc-tasa').value = tasaBCVTabla.toFixed(2);
+      } else {
+        calcContainer.style.display = 'none';
+        btnCalc.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Form calculadora
+    document.getElementById('calculadora-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const costo = parseFloat(document.getElementById('calc-costo').value);
+      const ganancia = parseFloat(document.getElementById('calc-ganancia').value);
+      const cantidad = parseInt(document.getElementById('calc-cantidad').value);
+      const tasa = parseFloat(document.getElementById('calc-tasa').value);
+
+      if (isNaN(costo) || isNaN(ganancia) || isNaN(cantidad) || isNaN(tasa) || costo < 0 || ganancia < 0 || cantidad < 1 || tasa <= 0) {
+        alert('Por favor complete todos los campos correctamente.');
+        return;
+      }
+
+      const costoConGanancia = costo * (1 + ganancia / 100);
+      const totalBs = costoConGanancia * cantidad;
+      const totalUsd = totalBs / tasa;
+
+      const resultado = `
+        Precio unitario con ganancia: Bs ${costoConGanancia.toFixed(0)}<br>
+        Precio total en Bs: Bs ${totalBs.toFixed(2)}<br>
+        Precio total en USD: ${totalUsd.toFixed(2)}
+      `;
+      document.getElementById('resultado-calculadora').innerHTML = resultado;
+    });
+
+    // Botón WhatsApp para enviar info
+    document.getElementById('whatsapp-btn').addEventListener('click', () => {
+      if (productosTabla.length === 0) {
+        alert('No hay productos para enviar.');
+        return;
+      }
+
+    
+      let mensaje = 'Lista de productos GEPRO:%0A';
+      productosTabla.forEach(p => {
+        const precios = calcularPrecios(p.costoBs, p.gananciaPct, p.cantidadPaca);
+        mensaje += 
+       
+        
+       
+       `\nNombre: 
+       ${p.nombre}
+       =====================
+       *Unidad: 
+       ${p.unidad}
+       ======================
+       *Categoría: 
+       ${p.categoria}
+       ======================
+       *Costo Bs :
+       ${p.costoBs.toFixed(2)}
+       ======================
+       *Cantidad/productos : 
+       ${p.cantidadPaca}
+       ====================== 
+       *Fecha: 
+       ${p.fecha}
+       ======================
+       *porcentaje %:
+       ${p.gananciaPct.toFixed(0)}
+       ======================
+       *Precio Total Bs:
+       ${precios.totalBs}  
+       ======================
+       *Precio en USD 
+       ${precios.totalUsd}
+       ======================
+       ========= ✔️ ========
+       ______________________
+                              
+       `;
+        
+        
+      });
+        
+        
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    
+      const urlWhatsapp = `https://api.whatsapp.com/send?text=${mensaje}`;
+      window.open(urlWhatsapp, '_blank');
+    });
+
+    // Inicializar
+    cargarDatos();
+    renderTabla();
+  </script>
+</body>
+</html>
